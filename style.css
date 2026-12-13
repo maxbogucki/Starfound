@@ -1,0 +1,386 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#10112a;--sun:#ffab56;--paper:#fff4db;--mint:#85f6dd;--edge:#ffffff42}
+body{background:var(--ink);margin:0;color:var(--paper);font:16px/1.45 'Courier New',monospace;overflow:hidden;user-select:none}
+#sky,#scene,main{position:absolute;inset:0;width:100%;height:100%}
+#sky{background:center/cover url(horizon.png);image-rendering:pixelated}
+body:not(.home) #sky{background-image:url(surface.png);background-size:100% 100%}
+body.map #sky{background:radial-gradient(ellipse at 60% 50%,#462553,#171839 50%,#08091e)}
+#scene{image-rendering:pixelated;pointer-events:none}
+main{overflow:auto}
+button,select{cursor:pointer;color:inherit;font:inherit;font-weight:bold;border:1px solid var(--edge);background:#171832eb;min-height:42px;padding:8px 15px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:5px;touch-action:manipulation;box-shadow:0 3px #08091d}
+button:hover,select:hover,button.on{border-color:var(--sun);color:var(--sun);background:#2d2340}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:active{transform:translateY(2px);box-shadow:none}
+button:disabled{opacity:.5;cursor:default}
+svg{width:21px;height:21px;fill:currentColor;flex:none}
+aside{position:absolute;top:4vh;right:3.5vw;display:flex;gap:10px}
+aside button{width:44px;padding:0;background:#10112abc}
+.primary,.primary:hover{background:linear-gradient(#ffbf63,#ff9149);border:2px solid #ffd88e;color:#261528;box-shadow:0 4px #bd5136,0 7px #160e26}
+.primary:hover{filter:brightness(1.13)}
+.title{position:absolute;left:7.5%;top:22%;width:51%}
+#logo{width:100%;display:block;image-rendering:pixelated;filter:drop-shadow(0 5px 0 #16102e)}
+.menu{margin-top:6vh;display:grid;gap:15px;width:clamp(260px,21vw,350px)}
+.menu button{font-size:clamp(16px,1.35vw,23px);min-height:clamp(49px,6.6vh,68px);justify-content:start;padding:0 8%;gap:17px;letter-spacing:.02em;border-radius:4px}
+.menu button:not(.primary){border:2px solid #9385bd;background:#161431ed}
+.menu button:hover{translate:5px 0;border-color:var(--paper)}
+.menu svg{width:1.27em;height:1.27em}
+.arrow{margin-left:auto}
+footer{position:absolute;bottom:3vh;left:4%;right:4%;display:flex;justify-content:space-between;text-shadow:1px 2px 3px black;font-size:12px;letter-spacing:.12em;color:#e8ddff}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Arial,sans-serif;letter-spacing:-.04em;line-height:1.1}
+h1{font-size:clamp(32px,4vw,68px)}
+h2{font-size:31px}
+small,.label{font:bold 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--sun)}
+.row,header,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,header{justify-content:space-between}
+header{padding:0 calc(3.5vw + 116px) 0 3.5vw;height:calc(8vh + 44px);background:linear-gradient(#080a21ee,transparent)}
+header button{font-size:14px}
+.panel,dialog{background:#101129f5;border:1px solid #797599;padding:clamp(16px,2vw,32px);border-radius:9px;box-shadow:0 10px 40px #07081750}
+dialog{width:min(510px,92vw);color:inherit;max-height:90dvh}
+dialog::backdrop{background:#070720a8;backdrop-filter:blur(4px)}
+.stack{display:grid;gap:17px}
+p{color:#d5d6ef}
+b,.good{color:var(--mint)}
+.bad{color:#ff926f}
+hr{border:0;border-top:1px solid var(--edge);width:100%;margin:0}
+#toast{position:absolute;bottom:21%;left:50%;transform:translateX(-50%);background:var(--ink);padding:12px 18px;text-align:center;border:1px solid var(--sun);pointer-events:none;display:none}
+.mapInfo{margin:4vh 0 4vh 6vw;width:min(395px,38%);position:relative}
+.planet{position:absolute;translate:-50% -50%;border:none;box-shadow:none;background:none;display:grid;justify-items:center;padding:0;gap:8px}
+.planet:hover,.planet.on{background:none;box-shadow:none}
+.planet canvas{image-rendering:pixelated;width:clamp(80px,10vw,160px);border:1px dashed transparent;border-radius:50%}
+.planet.on canvas,.planet:hover canvas{border-color:var(--sun)}
+.planet span{background:#11122bae;text-shadow:1px 1px black}
+.cargo button{padding:5px 12px}
+.stats{display:flex;justify-content:space-around;gap:10px;background:#10112ae8;padding:12px;flex-wrap:wrap}
+.stats span{display:grid;text-align:center;font-weight:bold}
+.dock,.controls{position:absolute;bottom:0;left:0;right:0;background:#0c0e25ed;padding:2vh 3vw}
+.dock button{flex:auto}
+.plots{position:absolute;left:2%;right:2%;display:flex;height:14%;bottom:24%}
+.plots button{width:10%;background:transparent;border:1px dashed transparent;box-shadow:none;align-items:end}
+.plots button.empty{border-color:#ffffff69;background:#09092042;font-size:22px}
+.plots button:hover{background:#ffe3a33a;border-color:orange}
+.controls{justify-content:center}
+.controls button{min-width:60px;touch-action:none}
+.hint{margin:12px auto;text-align:center;background:#121330d9;width:fit-content;padding:5px 12px;max-width:96%}
+@media(max-width:800px),(max-height:620px){
+body{font-size:14px}aside{top:12px}header{height:69px;padding-right:125px}button{padding:7px 10px}.stack{gap:12px}.title{top:16%}.menu{gap:11px;margin-top:5vh}.menu button{min-height:42px}.stats{padding:5px;gap:5px}.label,small{font-size:10px}.dock,.controls{padding:9px;gap:6px}.row{gap:6px}.mapInfo{margin:1vw 0 20px 3vw;width:45%}}
+@media(max-width:680px) and (orientation:portrait){
+.home #sky{background-position:72% center}.title{top:18%;left:6%;width:88%}.menu{margin-top:8vh;width: min(64vw,260px)}.menu button{min-height:49px;font-size:15px;gap:9px}footer{font-size:10px}
+header{padding-left:10px}header .label{display:none}header button{font-size:12px}.mapInfo{margin:205px 4% 30px;width:92%}.planet{font-size:13px}.planet canvas{width:24vw}
+.stats span{font-size:13px}.dock button,.controls button{font-size:12px;padding:6px;min-width:40px}.hint{font-size:12px}.plots{bottom:27%}.bar{gap:5px}.dock{font-size:12px}}
+@media(max-height:520px){.title{width:44%;top:12%}.menu{margin-top:3vh}.menu button{min-height:36px}footer{display:none}.dock small,.flight .hint{display:none}.controls,.dock{padding:4px}.controls button,.dock button{min-height:32px;padding:4px 8px}}
+.stats>span{display:flex;flex-direction:column;justify-content:center}
+.stats>span>span{display:block}
+.mapInfo .bar>span{display:grid}
+.flight .hint{position:absolute;bottom:12%;left:50%;translate:-50%;width:max-content}
+@media(max-height:640px){.flight .hint{display:none}}
+@media(max-width:680px) and (orientation:portrait){
+  .home #sky{background-position:79% center}
+  .flight .hint{bottom:14%}
+  .plots{bottom:24%}
+  .plots button{padding:0}
+  .map header button{padding-inline:6px}
+}
+
+/* Flight planning and live predictions */
+dialog:has(.outlook){padding:18px;width:min(480px,96vw);max-height:96dvh}
+dialog:has(.outlook) .stack{gap:10px}
+dialog:has(.outlook) p{font-size:14px;line-height:1.35}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.presets button{display:grid;gap:1px;text-align:left;justify-content:start;padding:8px 12px}
+.presets button.on{box-shadow:inset 3px 0 var(--sun)}
+.presets small{letter-spacing:.04em;color:inherit}
+.cargo small{display:block;letter-spacing:.04em}
+.cargo{padding:4px 0;border-bottom:1px solid #ffffff18}
+.cargo button,dialog .bar>button{min-width:44px;min-height:44px}
+.outlook{display:grid;gap:6px;padding:12px;background:#232442;border-radius:5px}
+.outlook .stats{padding:0;background:none;justify-content:space-between}
+.outlook .stats>span{font-size:14px}
+.outlook strong{color:var(--mint);font-size:14px}
+.outlook .bad{color:#ffac84}
+dialog:has(.outlook){scrollbar-width:thin;overscroll-behavior:contain}
+.controls{touch-action:none;user-select:none;-webkit-touch-callout:none}
+.controls button{min-height:54px;min-width:62px}
+.controls [data-key].on{background:var(--mint);color:var(--ink);border-color:white;box-shadow:0 0 15px #85f6dd66}
+.controls [data-key=KeyW]{min-width:115px}
+.flight .hint{bottom:calc(60px + 4vh);font-size:15px}
+.plots button.empty{color:white;text-shadow:0 1px 4px black}
+@media(max-width:680px){
+  .controls{display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr 1.6fr;gap:5px;padding:12px 7px max(12px,env(safe-area-inset-bottom))}
+  .controls button,.controls [data-key=KeyW]{min-width:0;padding:4px;min-height:60px}
+  .controls [data-key^=Key]{font-size:18px}
+  .controls [data-key=KeyW]{font-size:13px}
+  .flight .hint{font-size:13px;bottom:calc(88px + env(safe-area-inset-bottom))}
+  .plots button.empty{background:#0a10364d;border-bottom:2px solid #fff9}
+  .dock button{min-height:48px}
+  .outlook .stats>span{font-size:12px}
+}
+@media(max-width:420px){
+  dialog:has(.outlook){padding:12px}
+  .outlook{padding:9px}
+  .cargo small,.outlook small{letter-spacing:0}
+  .presets button{padding:7px}
+}
+.quickBuild{display:flex;margin:0 auto;min-height:46px;border-color:var(--sun)}
+@media(orientation:portrait){
+  body.flight #sky,body.colony #sky{background-size:auto 100%;background-position:74% center}
+  .home #sky{background-position:78% center}
+  .menu{width:min(56vw,260px)}
+  .menu button{padding:0 5%}
+}
+@media(max-height:520px){
+  .quickBuild{display:none}
+  .colony .hint{margin-top:4px}
+  .controls button,.controls [data-key=KeyW]{min-height:44px}
+  .controls{padding:5px}
+  .flight header,.colony header{height:56px}
+  body:not(.home) aside{top:6px}
+}
+
+@media(max-height:520px) and (orientation:landscape){
+  .flight .hint{display:block;bottom:55px;font-size:12px;margin:0 auto;padding:2px 10px}
+  .dock button{min-height:44px}
+}
+
+/* Long-range supply planning */
+.attention{color:#ffb28e;border-color:#ff9464}
+.optionBuild{justify-content:space-between;text-align:left}
+.optionBuild>span:last-child{text-align:right;font-size:.9em}
+.optionBuild small{display:block;letter-spacing:.03em}
+dialog:has(.planner){padding:19px;max-height:95dvh;overscroll-behavior:contain}
+.planner{display:grid;gap:12px}
+.planner p,.planner label,.prediction{font-size:14px}
+.trials{display:grid;gap:6px;font-size:13px}
+.trials .row{flex-wrap:nowrap}
+.trials .row button{font-size:13px;padding-inline:3px;flex:auto}
+.trials .row button.on{color:var(--ink);background:var(--sun)}
+.planner button{min-height:44px}
+.planner .row{gap:6px}
+.planner .row button{flex:1;padding-inline:4px;font-size:14px}
+.budget{display:grid;gap:4px}
+.budget>div{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;text-align:right;align-items:center}
+.budget>div>*:first-child{text-align:left}
+.projection{background:#212442;border-radius:6px;padding:12px}
+.projection .stats{background:none;padding:4px 0;justify-content:space-between}
+.reservesChart{display:block;width:100%;height:80px;overflow:visible;margin-top:7px}
+#horizon{display:block;width:100%;margin:0;height:34px;cursor:ew-resize;accent-color:var(--sun);touch-action:pan-y}
+@media(max-width:680px){
+  .dock button{padding-inline:3px}
+  .dock .bar{gap:2px}
+  .dock small{letter-spacing:0}
+  dialog:has(.planner){padding:13px;width:96vw}
+  .planner{gap:9px}
+  .planner .row button{font-size:13px}
+  .trials .row{gap:3px}
+  .trials .row button{font-size:12px;padding-inline:1px;flex:auto}
+  .planner p,.planner label,.prediction{font-size:13px}
+  .optionBuild{padding:8px}
+}
+.convoy{display:grid;gap:8px;background:#212442;border-radius:6px;padding:12px}
+.convoy .row button{flex:1;padding:7px;font-size:14px;min-height:44px}
+@media(max-width:680px){
+  .convoy{padding:8px}
+  .convoy .row button{font-size:13px}
+  .convoy .bar{font-size:12px}
+}
+
+/* Relief dispatch and airborne cache telemetry */
+.dispatch,.loads,.reliefForecast,.loads button,.reliefForecast>div{display:grid;gap:10px}
+.dispatch .row button{flex:1}
+.loads,.reliefForecast{grid-template-columns:repeat(2,minmax(0,1fr))}
+.loads button,.reliefForecast>div{padding:10px 4px;gap:4px;text-align:center;font-size:14px}
+.reliefForecast{background:#090a1e;border-radius:6px}
+.dispatch p,.reliefForecast span,.loads span{font-size:13px;font-weight:normal}
+.relay{display:flex;justify-content:center;gap:14px;padding:4px;background:#111229ed;color:var(--sun);font-weight:bold;font-size:14px}
+@media(max-width:520px){
+  .dispatch,.loads,.reliefForecast{gap:7px}
+  .dispatch small,.relay{font-size:11px;letter-spacing:0}
+  .dispatch .bar,.loads button,.reliefForecast>div{font-size:12px}
+  .reliefForecast span,.loads span{font-size:11px}
+}
+
+/* Twin Suns rescue board and live expedition alerts */
+.planet.danger canvas{border:2px dashed #ff9868;box-shadow:0 0 24px #ff733644}
+.planet.danger strong{position:absolute;top:100%;white-space:nowrap;background:#381d30;color:#ffc49b;border:1px solid #d47c62;border-radius:4px;padding:3px 6px;font-size:12px}
+.twins,.call,.coverage{display:grid;gap:10px}
+.twins p,.call button,.timeline{font-size:14px}
+.call,.coverage{padding:12px;border:1px solid var(--edge);border-radius:6px;background:#0a0d24}
+.call{background-size:cover;background-position:center}
+.call.ember{background-image:linear-gradient(90deg,#210f22fa,#210f2288),url(vesper.png)}
+.call.ice{background-image:linear-gradient(90deg,#141336fa,#14133688),url(nivalis.png)}
+.call p,.call strong{color:white;text-shadow:0 1px 3px #000}
+.call strong{font-size:19px}
+.call .row button:first-child{flex:1}
+.timeline{display:grid;grid-template-columns:5em repeat(6,1fr);gap:4px;align-items:center}
+.timeline b{text-align:center;padding:4px 0;border-radius:3px}
+.safe{background:#15433f}.short{background:#642e35;color:#ffb199}.pending{background:#1e2140;color:#babbcf}
+dialog:has(.twins){max-height:96dvh;padding:16px}
+dialog:has(.twins) .stack{gap:10px}
+@media(max-width:680px){
+  .planet.danger strong{font-size:10px;padding:2px}
+  .twins p,.call button,.timeline{font-size:12px}
+  .call,.coverage{padding:9px;gap:7px}
+  .call .row{gap:6px}
+  .call button{padding:6px}
+  .home .menu{margin-top:4vh;gap:10px}
+  .home .menu button{min-height:43px;font-size:13px}
+}
+@media(max-width:680px) and (orientation:portrait){
+  .planet canvas{width:min(24vw,115px)}
+  .mapInfo{margin-top:218px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .home .title{top:6%}.home .menu{gap:6px;margin-top:2vh}
+  .home .menu button{min-height:34px;font-size:12px}
+}
+.trace svg{display:block;margin-top:4px;width:100%;height:auto;max-height:165px;background:#090b21;border:1px solid var(--edge);border-radius:5px}
+.trace .bar{font-size:12px}
+@media(max-height:640px){dialog:has(.trace) .stack{gap:8px}.trace svg{max-height:104px}}
+
+/* Pelagos */
+.gateLink{border-color:var(--mint);background:#0d3845;color:var(--mint)}
+.gold{color:#ffe1a1}
+.port{position:absolute;bottom:0;left:50%;translate:-50%;padding:16px;width:min(100%,660px);background:#0a1029f2;border:1px solid var(--edge);border-radius:10px 10px 0 0;gap:10px}
+.port .row button{flex:auto}
+.pads{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pads button{padding:5px 2px}
+.shore{border:1px solid var(--edge);padding:12px;gap:8px;background:#0b1028;border-radius:6px}
+.tidetable{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tidetable strong{grid-column:1/-1}
+.survey .controls{display:flex;justify-content:center}
+.survey .controls button{width:min(39vw,220px);font-size:17px}
+#scanHud{display:flex;justify-content:space-around;gap:4px;padding:6px 2px;background:#10112add;font-weight:bold}
+@media(max-width:680px){
+  .port{font-size:13px;padding:12px;gap:8px}
+  .pads{gap:4px}
+  .port button,.tidetable,.shore,#scanHud{font-size:12px}
+  .pads button{font-size:11px}
+  .port .row button{padding:6px}
+  .ocean header small{display:none}
+}
+@media(max-height:630px){
+  .port{padding:7px;gap:5px;font-size:12px}
+  .port button{min-height:37px}
+  .port h1{font-size:24px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .ocean header,.survey header{height:56px}
+  .port{max-width:51%;left:auto;right:0;translate:none}
+  .ocean .stats{width:48%;gap:4px;font-size:12px}
+  #scanHud{font-size:11px;padding:2px}
+}
+
+/* Pelagos submersible */
+.bayLink{color:var(--mint);background:#103846;border-color:var(--mint);min-height:38px;padding:5px 14px}
+.bay,.bay section{display:grid;gap:10px}
+.bay section{padding:12px;background:#0c1c35;border:1px solid var(--edge);border-left:4px solid var(--signal);border-radius:6px}
+.bay p{font-size:14px}
+.bay strong{color:var(--signal)}
+.dive header{height:74px}
+.dive aside{top:14px}
+.dive .controls{display:grid;grid-template-columns:repeat(4,minmax(54px,115px));gap:10px}
+.dive .controls button{min-width:0;min-height:56px;font-size:17px}
+#depth{display:flex;justify-content:space-between;background:#09172a;padding:8px 5%;font-weight:bold;gap:5px}
+@media(max-width:680px){
+  .dive header small{display:none}
+  .dive .controls{gap:6px}
+  .dive .controls button{font-size:14px}
+  .dive .controls button:nth-child(-n+2){font-size:24px}
+  #depth,.bay p{font-size:12px}
+  .bay section{gap:6px;padding:8px}
+}
+@media(max-height:500px){
+  .dive header{height:52px}
+  .dive .controls button{min-height:42px}
+  #depth{padding-block:3px;font-size:12px}
+}
+
+/* Kepler–Pelagos gate */
+.booking{display:grid;gap:8px}
+.booking .row{gap:6px;flex-wrap:nowrap}
+.booking .row button{flex:1;padding:6px 2px;font-size:14px;line-height:1.3}
+.booking button.on{background:var(--mint);color:var(--ink);border-color:white}
+.ledger{display:grid;grid-template-columns:auto 1fr;gap:3px;background:#090a20;padding:9px;font-size:14px}
+.ledger span:nth-child(even){text-align:right;color:var(--mint)}
+dialog:has(.booking){max-height:96dvh;overscroll-behavior:contain;padding:16px}
+dialog:has(.booking) .stack{gap:8px}
+.transit header{height:68px}
+.transit aside{top:12px}
+.transit .controls{display:flex}
+.transit .controls button{width:min(42vw,220px);font-size:18px}
+#gateHud{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 0 12px;font-weight:bold;font-size:clamp(11px,3vw,16px)}
+#gateHud i{width:min(4vw,34px);height:8px;background:#524b74;transform:skew(-20deg)}
+#gateHud .hit{background:var(--mint)}
+#gateHud .now{background:var(--sun)}
+#gateHud .miss{background:#ff7699}
+#helm{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:pre;text-align:center;font-size:clamp(12px,3vmin,23px);font-weight:bold;text-shadow:0 1px 5px #080a22}
+@media(max-width:460px){
+  .booking .row button,.ledger{font-size:12px}
+  .transit header b{font-size:12px}
+  .booking p{font-size:13px}
+}
+@media(max-height:530px){
+  .transit header{height:52px}
+  #gateHud{padding:0;font-size:11px}
+  #helm{font-size:10px}
+}
+
+/* Rill survey */
+.atlas{display:grid;gap:9px}
+.atlas canvas{width:100%;border:1px solid var(--edge);border-radius:6px}
+.atlas section{display:grid;gap:6px;padding:12px;border:1px solid var(--edge);border-radius:6px;background:#090c20}
+.atlas button:has(span){justify-content:space-between;font-size:14px}
+dialog:has(.atlas){padding:16px;max-height:96dvh}
+dialog:has(.atlas) .stack{gap:10px}
+.scout header{height:66px}
+.scout aside{top:12px}
+#fixHud{font-size:clamp(12px,3.4vw,18px);white-space:pre;text-align:center;color:var(--mint);font-weight:bold;padding:4px 0}
+.scout .controls{display:grid;grid-template-columns:repeat(4,minmax(0,120px));gap:6px}
+.scout .controls button{font-size:16px;min-width:0}
+.scout .controls button:nth-child(-n+2){font-size:25px}
+@media(max-width:520px){
+  .atlas p,.atlas button:has(span){font-size:12px}
+  .atlas button:has(span){padding:6px}
+  .scout header b{font-size:12px}
+  .scout .controls button{font-size:14px}
+}
+@media(max-height:620px){
+  .atlas{gap:6px}
+  .atlas canvas{max-height:118px;object-fit:contain;background:#080d24}
+  .scout header{height:52px}
+  .scout .controls button{min-height:42px}
+}
+
+/* Rill's orbital ferry and settlement */
+.ringMenu{display:grid;gap:12px}
+.ringMenu button:has(canvas){text-align:left;justify-content:start}
+.ringMenu canvas{image-rendering:pixelated;width:60px;height:60px;flex:none}
+.ringMenu button:has(canvas) span{font-size:13px}
+.ringMenu button b{color:var(--mint);font-size:17px}
+.ringMenu button:not(:has(canvas)){display:block}
+.habitat header,.ferry header{height:68px}
+.habitat aside,.ferry aside{top:12px}
+#orbitalStats{display:flex;justify-content:space-evenly;background:#0a1027de;padding:7px;font-weight:bold;text-align:center}
+#orbitalStats>span{display:grid}
+.ringDock{position:absolute;bottom:0;left:50%;translate:-50%;width:min(680px,100%);display:grid;gap:10px;padding:15px;background:#101129f9;border:1px solid var(--edge);border-radius:10px 10px 0 0}
+.sockets{display:grid;gap:5px;grid-template-columns:repeat(4,1fr)}
+.ringDock button{padding-inline:4px;flex:1}
+#match{padding:4px;text-align:center;font-weight:bold}
+#burnCue{position:absolute;left:50%;transform:translate(-50%,-50%);text-shadow:1px 2px 4px black;font-weight:bold;white-space:nowrap;font-size:clamp(12px,2.7vmin,25px);background:#070a22bf;padding:4px;border-radius:4px}
+.ferry .controls{display:grid;grid-template-columns:repeat(3,minmax(0,155px))}
+.ferry .controls [data-key]{font-size:16px;min-width:0}
+.ferry .controls [data-key=KeyD]{border-color:var(--mint)}
+@media(max-width:600px),(max-height:580px){
+  .ringDock{gap:7px;padding:9px;font-size:12px}
+  .sockets button{font-size:11px}
+  .ringMenu,.ringMenu button,.ferry .controls [data-key],#match,#orbitalStats{font-size:13px}
+  .ringMenu button:has(canvas) span{font-size:12px}
+  .ringMenu canvas{width:40px;height:40px}
+  .ringMenu{gap:8px}
+  .habitat header,.ferry header{height:56px}
+  .habitat aside,.ferry aside{top:6px}
+}
+@media(max-height:450px) and (orientation:landscape){
+  .ringDock{padding:5px;gap:4px}.ringDock button{min-height:30px;padding:2px}
+  #orbitalStats{padding:2px}
+}
